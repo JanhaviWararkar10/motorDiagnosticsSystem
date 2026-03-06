@@ -2,8 +2,8 @@
 #include <math.h>
 #include "esp_adc/adc_oneshot.h"
 
-// Pin 35 maps to ADC1 Channel 7
-#define NTC_ADC_CHAN ADC_CHANNEL_7
+// Pin 34 maps to ADC1 Channel 6
+#define NTC_ADC_CHAN ADC_CHANNEL_6
 
 static adc_oneshot_unit_handle_t adc1_handle;
 
@@ -15,7 +15,7 @@ static inline void ntc_init(void) {
 
     adc_oneshot_chan_cfg_t config = {
         .bitwidth = ADC_BITWIDTH_12,
-        .atten = ADC_ATTEN_DB_12, // Attenuation for 3.3V range
+        .atten = ADC_ATTEN_DB_12, // 3.3V range
     };
     adc_oneshot_config_channel(adc1_handle, NTC_ADC_CHAN, &config);
 }
