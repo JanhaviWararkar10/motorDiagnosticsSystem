@@ -1,4 +1,4 @@
-# Install script for directory: C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/src
+# Install script for directory: C:/Users/janha/hallSensorFailureAnalysis/esp32_code/src
 
 # Set the install prefix
 if(NOT DEFINED CMAKE_INSTALL_PREFIX)

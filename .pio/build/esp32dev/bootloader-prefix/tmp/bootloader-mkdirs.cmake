@@ -10,18 +10,18 @@ if(NOT EXISTS "C:/Users/janha/.platformio/packages/framework-espidf/components/b
   file(MAKE_DIRECTORY "C:/Users/janha/.platformio/packages/framework-espidf/components/bootloader/subproject")
 endif()
 file(MAKE_DIRECTORY
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader"
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix"
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/tmp"
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp"
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src"
-  "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/tmp"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src"
+  "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp"
 )
 
 set(configSubDirs )
 foreach(subDir IN LISTS configSubDirs)
-    file(MAKE_DIRECTORY "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp/${subDir}")
+    file(MAKE_DIRECTORY "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp/${subDir}")
 endforeach()
 if(cfgdir)
-  file(MAKE_DIRECTORY "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
+  file(MAKE_DIRECTORY "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader-prefix/src/bootloader-stamp${cfgdir}") # cfgdir has leading slash
 endif()

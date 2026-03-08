@@ -18,8 +18,8 @@ end
 
 # Load bootloader symbols
 set confirm off
-    add-symbol-file C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader/bootloader.elf
+    add-symbol-file C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/bootloader/bootloader.elf
 set confirm on
 
 # Load application symbols
-file C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/hall_sensor_analysis.elf
+file C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/hall_sensor_analysis.elf

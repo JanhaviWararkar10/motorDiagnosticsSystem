@@ -1,37 +1,53 @@
+# BLDC Motor Internal Environment Monitor (ESP-IDF)
 
-This directory is intended for project header files.
+## 📌 Project Overview
+This repository contains the bare-metal ESP32 firmware designed to monitor the internal environmental conditions of a Brushless DC (BLDC) motor. The primary objective of this system is to capture high-fidelity telemetry to analyze the root causes of **Hall Effect Sensor failures** in electric vehicles. 
+Hall sensors typically fail due to extreme thermal stress or moisture ingress. This system continuously tracks the motor's stator temperature, coil temperature, and internal relative humidity, flagging anomalies in real-time.
 
-A header file is a file containing C declarations and macro definitions
-to be shared between several project source files. You request the use of a
-header file in your project source file (C, C++, etc) located in `src` folder
-by including it, with the C preprocessing directive `#include'.
+## ⚙️ Software Architecture
+To meet industrial EV standards, this project completely abandons the Arduino abstraction layer. It is written in **100% Pure C** utilizing the **Espressif IoT Development Framework (ESP-IDF)** and **FreeRTOS**.
 
-```src/main.c
+* **Build System:** CMake / PlatformIO
+* **RTOS:** FreeRTOS (Hardware timer interrupts and non-blocking `vTaskDelay` scheduling)
+* **Memory Management:** Zero dynamic memory allocation (`malloc`/`String`) during runtime to completely eliminate heap fragmentation.
 
-#include "header.h"
+## 🔌 Hardware Configuration & Pinout
 
-int main (void)
-{
- ...
-}
-```
+| Component | ESP32 Pin | Interface | Description |
+| :--- | :--- | :--- | :--- |
+| **SHT30 Sensor** | GPIO 21 (SDA), GPIO 22 (SCL) | I2C (Master) | Measures internal Stator Temperature & Humidity |
+| **NTC Thermistor** | GPIO 35 | ADC1_CH7 | Measures Motor Coil Temperature |
+| **Raspberry Pi 4** | GPIO 19 (SDA), GPIO 18 (SCL) | I2C (Slave) | Telemetry Gateway & Datalogger |
 
-Including a header file produces the same results as copying the header file
-into each source file that needs it. Such copying would be time-consuming
-and error-prone. With a header file, the related declarations appear
-in only one place. If they need to be changed, they can be changed in one
-place, and programs that include the header file will automatically use the
-new version when next recompiled. The header file eliminates the labor of
-finding and changing all the copies as well as the risk that a failure to
-find one copy will result in inconsistencies within a program.
+### Dual I2C Bus Architecture
+The ESP32 utilizes both of its internal hardware I2C controllers simultaneously to prevent bus locking and electrical noise crossover:
+1. **`I2C_NUM_0` (Master):** Clocks at 100kHz to poll the SHT30 sensor. Clock stretching is disabled via the `0x2400` command to prevent the sensor from halting the ESP32 CPU.
+2. **`I2C_NUM_1` (Slave):** Assigned a static address (`0x32`). It quietly holds the latest sensor payload in a 256-byte hardware buffer, allowing the Raspberry Pi to fetch data asynchronously without interrupting the ESP32's monitoring loop.
 
-In C, the convention is to give header files names that end with `.h'.
+## 🧮 Mathematical Models & Hardware Logic
 
-Read more about using header files in official GCC documentation:
+### 1. NTC Thermistor (Steinhart-Hart Equation)
+The motor coil temperature is measured using a 100kΩ NTC thermistor in a voltage divider circuit with a 10kΩ series resistor. The firmware utilizes the Beta parameter equation to convert electrical resistance into Celsius:
+* **Oversampling:** The ADC takes 10 rapid samples per loop to filter out inherent silicon noise.
+* **Pre-calculated Constants:** To save floating-point CPU cycles, values like `1.0 / 298.15K` are pre-calculated as `0.003354016`.
 
-* Include Syntax
-* Include Operation
-* Once-Only Headers
-* Computed Includes
+### 2. ADC 12dB Attenuation Logic
+The raw silicon ADC inside the ESP32 has a strict hardware limit of **1.1V**. Because our thermistor circuit runs at **3.3V**, we configure the ESP-IDF driver with `ADC_ATTEN_DB_12`. 
+Using the decibel voltage formula `dB = 20 * log10(Vout/Vin)`, a -12dB attenuation physically routes the signal through a hardware resistor network that shrinks the incoming voltage to exactly **25.11%** of its original size (Max 0.828V), safely protecting the silicon.
 
-https://gcc.gnu.org/onlinedocs/cpp/Header-Files.html
+## 🚨 Anomaly Engine
+The `evaluate_anomalies` logic gate strictly monitors the data stream against predefined safety thresholds. If triggered, it injects an alert code into the JSON payload for the Raspberry Pi to log.
+
+* `ERR_COIL_HOT`: Coil Temperature **> 150°C** (Indicates insulation breakdown/overload).
+* `ERR_STATOR_HOT`: Stator Ambient **> 85°C** (The drift/failure point of standard Hall sensors).
+* `ERR_MOISTURE`: Relative Humidity **> 85%** (Indicates breached waterproof casing).
+
+## 🚀 Building and Flashing
+This project is configured for PlatformIO. 
+1. Open the project folder in VS Code with the PlatformIO extension installed.
+2. Ensure the `platformio.ini` is set to `framework = espidf`.
+3. Use the **Clean** command (trashcan icon) to clear any cached Arduino files.
+4. Click **Build** (checkmark icon) to invoke CMake.
+5. Click **Upload** (right arrow icon) to flash the ESP32.
+
+*Note: You may need to run `PlatformIO: Rebuild IntelliSense Index` from the Command Palette to resolve custom C-driver header paths in your IDE.*

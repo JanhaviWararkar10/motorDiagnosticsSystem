@@ -8,12 +8,12 @@
         {
             "name": "PlatformIO",
             "includePath": [
-                "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/include",
-                "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/src",
+                "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/include",
+                "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/src",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/esp32/include",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/include",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/deprecated_include",
-                "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/config",
+                "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/config",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/newlib/platform_include",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/freertos/config/include",
                 "C:/Users/janha/.platformio/packages/framework-espidf/components/freertos/config/include/freertos",
@@ -182,12 +182,12 @@
             "browse": {
                 "limitSymbolsToIncludedHeaders": true,
                 "path": [
-                    "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/include",
-                    "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/src",
+                    "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/include",
+                    "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/src",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/esp32/include",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/include",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/xtensa/deprecated_include",
-                    "C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/config",
+                    "C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/config",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/newlib/platform_include",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/freertos/config/include",
                     "C:/Users/janha/.platformio/packages/framework-espidf/components/freertos/config/include/freertos",

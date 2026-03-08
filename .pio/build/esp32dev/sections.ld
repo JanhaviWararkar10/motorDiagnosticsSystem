@@ -1,6 +1,6 @@
 /* Automatically generated file; DO NOT EDIT */
 /* Espressif IoT Development Framework Linker Script */
-/* Generated from: C:\Users\janha\OneDrive\Documents\PlatformIO\Projects\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev\esp-idf\esp_system\ld\sections.ld.in */
+/* Generated from: C:\Users\janha\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev\esp-idf\esp_system\ld\sections.ld.in */
 
 /*
  * SPDX-FileCopyrightText: 2021 Espressif Systems (Shanghai) CO LTD

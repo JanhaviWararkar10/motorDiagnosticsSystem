@@ -1886,7 +1886,7 @@ rule C_STATIC_LIBRARY_LINKER____idf_src_
 # Rule for re-running cmake.
 
 rule RERUN_CMAKE
-  command = C:\Users\janha\.platformio\packages\tool-cmake\bin\cmake.exe --regenerate-during-build -SC:\Users\janha\OneDrive\Documents\PlatformIO\Projects\hallSensorFailureAnalysis\esp32_code -BC:\Users\janha\OneDrive\Documents\PlatformIO\Projects\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev
+  command = C:\Users\janha\.platformio\packages\tool-cmake\bin\cmake.exe --regenerate-during-build -SC:\Users\janha\hallSensorFailureAnalysis\esp32_code -BC:\Users\janha\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev
   description = Re-running CMake...
   generator = 1
 

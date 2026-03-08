@@ -1,2 +1,2 @@
-source C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/gdbinit/symbols
-source C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/gdbinit/connect
+source C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/gdbinit/symbols
+source C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/gdbinit/connect

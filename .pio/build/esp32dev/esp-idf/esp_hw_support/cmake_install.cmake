@@ -39,11 +39,11 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/esp-idf/esp_hw_support/port/esp32/cmake_install.cmake")
+  include("C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/esp-idf/esp_hw_support/port/esp32/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Users/janha/OneDrive/Documents/PlatformIO/Projects/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
+  include("C:/Users/janha/hallSensorFailureAnalysis/esp32_code/.pio/build/esp32dev/esp-idf/esp_hw_support/lowpower/cmake_install.cmake")
 endif()
 

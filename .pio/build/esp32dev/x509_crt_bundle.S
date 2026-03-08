@@ -1,4 +1,4 @@
-/* * Data converted from C:\Users\janha\OneDrive\Documents\PlatformIO\Projects\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev\x509_crt_bundle
+/* * Data converted from C:\Users\janha\hallSensorFailureAnalysis\esp32_code\.pio\build\esp32dev\x509_crt_bundle
  */
 .data
 #if !defined (__APPLE__) && !defined (__linux__)
