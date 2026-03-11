@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "esp_log.h"
+
 #include "i2c_config.h"
 #include "sht30_driver.h"
 #include "ntc_driver.h"
@@ -17,7 +17,7 @@ void app_main(void)
     wifi_init_sta(); 
 
     uint8_t loop_counter = 0;
-    esp_log_level_set("esp-x509-crt-bundle", ESP_LOG_WARN);
+
     while (1) {
         // 1. Get the 3 Readings
         float temperature_ntc = ntc_read_temp(); 
@@ -28,7 +28,7 @@ void app_main(void)
         const char* alert = evaluate_system_state(temperature_ntc, sht_temp, sht_humidity);
 
         // 3. Present onto Serial Monitor
-        printf("Temp_ntc: %.2f C | Temp_sht: %.2f C | Hum_sht: %.2f %% | Alert: %s\n", 
+        printf("Coil: %.2f C | Stator: %.2f C | Hum: %.2f %% | Alert: %s\n", 
                temperature_ntc, sht_temp, sht_humidity, alert);
 
         // 4. Go to Cloud (Every 4th loop = Every 2 seconds)

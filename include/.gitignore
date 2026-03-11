@@ -1,6 +1,0 @@
-build/
-sdkconfig
-sdkconfig.old
-.vscode/
-.idea/
-include/secrets.h

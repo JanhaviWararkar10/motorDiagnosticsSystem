@@ -61,7 +61,7 @@ static inline void influxdb_post_telemetry(const char* line_protocol_payload) {
     esp_http_client_config_t config = {
         .url = full_url,
         .method = HTTP_METHOD_POST,
-        .timeout_ms = 3000,
+        .timeout_ms = 10000,
         .crt_bundle_attach = esp_crt_bundle_attach, // <--- ADD THIS LINE TO FIX THE TLS ERROR
     };
     
